@@ -1,0 +1,90 @@
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.field-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.field-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 50px;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid #cbd5e1;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.field-control:hover {
+  border-color: #94a3b8;
+}
+
+.field-control:focus-within {
+  border-color: var(--indigo-500);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+}
+
+.field-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  color: var(--slate-500);
+  transition: color 0.2s ease;
+}
+
+.field-control:focus-within .field-icon {
+  color: var(--indigo-600);
+}
+
+.field-input {
+  flex: 1;
+  width: 0; /* ignore the input's default intrinsic width so the field can shrink */
+  min-width: 0;
+  height: 100%;
+  padding: 0 14px 0 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.96rem;
+  color: var(--navy-900);
+}
+
+.field-input::placeholder {
+  color: var(--slate-500);
+  opacity: 1;
+}
+
+/* The control shows the focus ring, so drop the input's own outline */
+.field-input:focus,
+.field-input:focus-visible {
+  outline: none;
+}
+
+/* Browser autofill keeps the page style */
+.field-input:-webkit-autofill {
+  -webkit-text-fill-color: var(--navy-900);
+  box-shadow: 0 0 0 40px var(--white) inset;
+}
+
+.field--invalid .field-control {
+  border-color: #dc2626;
+  background: #fffafa;
+}
+
+.field--invalid .field-control:focus-within {
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.18);
+}
+
+.field-error {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #b91c1c;
+}

@@ -1,0 +1,110 @@
+.auth {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--white);
+}
+
+/* ---------- Left: form column ---------- */
+.auth-left {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(20px, 4vw, 40px) clamp(20px, 5vw, 64px) clamp(16px, 3vw, 28px);
+  background: linear-gradient(180deg, #f7f9ff 0%, #ffffff 38%);
+}
+
+.auth-left::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -120px;
+  left: -120px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.2), transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.auth-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.auth-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--slate-600);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.auth-back svg {
+  transform: rotate(180deg);
+}
+
+.auth-back:hover {
+  color: var(--indigo-600);
+  background: var(--indigo-50);
+}
+
+.auth-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: clamp(28px, 5vw, 48px);
+}
+
+.auth-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 420px;
+  animation: auth-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes auth-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.auth-foot {
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--slate-500);
+}
+
+/* ---------- Right: visual column ---------- */
+.auth-right {
+  display: none;
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  .auth {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  }
+  .auth-right {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-card {
+    animation: none;
+  }
+}

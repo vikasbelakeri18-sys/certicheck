@@ -1,0 +1,170 @@
+/* Login page specifics. Layout lives in AuthLayout.css, fields in FormField.css */
+.lf-head h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 4vw, 2.3rem);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--navy-900);
+}
+
+.lf-head p {
+  margin: 10px 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--slate-600);
+}
+
+.lf-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+
+/* Password visibility toggle */
+.lf-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-right: 6px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--slate-500);
+  background: transparent;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.lf-toggle:hover {
+  color: var(--indigo-600);
+  background: var(--indigo-50);
+}
+
+/* Remember me + forgot password */
+.lf-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.lf-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--slate-700);
+  cursor: pointer;
+  user-select: none;
+}
+
+.lf-check input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border-radius: 6px;
+  border: 1.5px solid #94a3b8;
+  background: var(--white);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lf-check input:hover {
+  border-color: var(--indigo-500);
+}
+
+.lf-check input:checked {
+  border-color: var(--indigo-600);
+  background-color: var(--indigo-600);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+
+.lf-check input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.3);
+}
+
+.lf-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--indigo-600);
+  border-radius: 6px;
+  transition: color 0.2s ease;
+}
+
+.lf-link:hover {
+  color: #3730a3;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Preview notice */
+.lf-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #3730a3;
+  background: var(--indigo-50);
+  border: 1px solid var(--indigo-100);
+}
+
+.lf-note svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* Buttons */
+.lf-submit,
+.lf-google {
+  width: 100%;
+  height: 50px;
+  padding-block: 0;
+  font-size: 1rem;
+}
+
+.lf-google {
+  gap: 12px;
+}
+
+/* Divider */
+.lf-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--slate-500);
+}
+
+.lf-divider::before,
+.lf-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--slate-200);
+}
+
+.lf-switch {
+  margin: 26px 0 0;
+  text-align: center;
+  font-size: 0.93rem;
+  color: var(--slate-600);
+}
+
+.lf-switch .lf-link {
+  font-size: inherit;
+}

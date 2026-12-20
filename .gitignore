@@ -1,0 +1,8 @@
+**/node_modules/
+**/dist/
+**/target/
+frontend/.env.local
+backend/.env
+backend/storage/
+*.log
+certicheck_ocr_service\ocr_service\.env

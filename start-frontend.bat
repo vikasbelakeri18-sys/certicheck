@@ -1,0 +1,1 @@
+@echo off\ncd /d "%~dp0frontend"\nif not exist .env.local (echo Copy .env.example to .env.local and configure Firebase first. & pause & exit /b 1)\ncall npm run dev\n

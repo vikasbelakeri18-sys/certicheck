@@ -1,0 +1,87 @@
+/* Sign Up specifics. Shared form styles (.lf-*) live in LoginPage.css */
+
+/* Slightly tighter rhythm: this form has more fields than Login */
+.su-form {
+  gap: 18px;
+  margin-top: 26px;
+}
+
+/* ---------- Password strength hint ---------- */
+.su-password {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.su-strength {
+  display: grid;
+  gap: 6px;
+  --tone: var(--slate-200);
+}
+
+.su-strength-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.su-strength-bars i {
+  display: block;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--slate-200);
+  transition: background-color 0.25s ease;
+}
+
+.su-strength p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--slate-500);
+}
+
+.su-strength p b {
+  color: var(--navy-900);
+}
+
+.su-strength[data-score='1'] {
+  --tone: #ef4444;
+}
+.su-strength[data-score='2'] {
+  --tone: #f59e0b;
+}
+.su-strength[data-score='3'] {
+  --tone: #06b6d4;
+}
+.su-strength[data-score='4'] {
+  --tone: #10b981;
+}
+
+.su-strength[data-score='1'] i:nth-child(-n + 1),
+.su-strength[data-score='2'] i:nth-child(-n + 2),
+.su-strength[data-score='3'] i:nth-child(-n + 3),
+.su-strength[data-score='4'] i:nth-child(-n + 4) {
+  background: var(--tone);
+}
+
+/* ---------- Terms checkbox ---------- */
+.su-terms {
+  display: grid;
+  gap: 6px;
+}
+
+.su-check {
+  align-items: flex-start;
+  line-height: 1.5;
+}
+
+.su-check input {
+  margin-top: 1px;
+}
+
+.su-check .lf-link {
+  font-size: inherit;
+}
+
+.su-terms--invalid .su-check input {
+  border-color: #dc2626;
+}
